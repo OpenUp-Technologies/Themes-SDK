@@ -240,6 +240,14 @@ namespace OpenUp.Editor.EnvironmentsSdk
             
             string[] deps = allFiles.Distinct()
                                     .ToArray();
+
+            foreach (string dep in deps)
+            {
+                SceneAsset sceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(dep);
+                
+                if (sceneAsset != null)
+                    throw new Exception("Scene asset found in bundle: " + dep);
+            }
             
             string[] names = new string[deps.Length];
             

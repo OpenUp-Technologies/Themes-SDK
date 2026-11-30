@@ -66,9 +66,16 @@ namespace OpenUp.Interpreter.Environment
         public string[] PrefabPaths { get; set; }
         public RemoteThemedObject[] ThemedObjects { get; set; }
         
-        public Dictionary<string, RemoteBundle> BundleCollection { get; set; }
+        private Dictionary<string, RemoteBundle> bundleCollection;
 
-        // These fields are being kept for backwards compatibility
+        public Dictionary<string, RemoteBundle> BundleCollection
+        {
+            get => bundleCollection ??= SynthesizeCollection();
+            set => bundleCollection = value;
+        }
+
+        #region Backwards compatibility
+
         [Obsolete("Use BundleCollection instead")]
         public RemoteBundle StandaloneMac { get; set; }
         [Obsolete("Use BundleCollection instead")]
@@ -81,6 +88,22 @@ namespace OpenUp.Interpreter.Environment
         public RemoteBundle iOS         { get; set; }
         [Obsolete("Use BundleCollection instead")]
         public RemoteBundle Hololens    { get; set; }
+
+        // Creates a bundle collection for older servers that only give the bundles via dedicated fields.
+        private Dictionary<string, RemoteBundle> SynthesizeCollection()
+        {
+            return new Dictionary<string, RemoteBundle>
+            {
+                { nameof(Platform.STANDALONE_MAC), StandaloneMac },
+                { nameof(Platform.STANDALONE), Standalone },
+                { nameof(Platform.OCULUS), Oculus },
+                { nameof(Platform.ANDROID), Android },
+                { nameof(Platform.IOS), iOS },
+                { nameof(Platform.HOLOLENS), Hololens }
+            };
+        }
+        
+        #endregion
 
         /// <summary>
         /// Returns the bundle for the given platform.

@@ -171,9 +171,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Test Space
       objectReference: {fileID: 0}
+    - target: {fileID: 8970495052952727096, guid: 9320dab00677b334e8f2add1b7a74ad0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.902
+      objectReference: {fileID: 0}
+    - target: {fileID: 8970495052952727096, guid: 9320dab00677b334e8f2add1b7a74ad0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.337
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3429779151429418858, guid: 9320dab00677b334e8f2add1b7a74ad0, type: 3}
+    - {fileID: 6930579615920891327, guid: 9320dab00677b334e8f2add1b7a74ad0, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9320dab00677b334e8f2add1b7a74ad0, type: 3}
@@ -232,8 +241,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4851099405541182349, guid: 10e58715b503bc34c93e3328defb9382, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 714390140}
   m_SourcePrefab: {fileID: 100100000, guid: 10e58715b503bc34c93e3328defb9382, type: 3}
+--- !u!1 &714390139 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4851099405541182349, guid: 10e58715b503bc34c93e3328defb9382, type: 3}
+  m_PrefabInstance: {fileID: 714390138}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &714390140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714390139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e941974dd4a254e80d49fcff267007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: World.Aryzon.EnvironmentSDK::OpenUp.Interpreter.Utils.PlayableObject
+  source: Assets/Themes SDK/Examples/Mascot/Mascot.prefab
+  noPhysics: 0
+  weight: 1
+  centerOfMassObject: {fileID: 0}
+  drag: 1
 --- !u!1 &750603112
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,103 +365,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &1748524450
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1748524453}
-  - component: {fileID: 1748524452}
-  - component: {fileID: 1748524451}
-  m_Layer: 0
-  m_Name: Thumbnail Generator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1748524451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748524450}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f6042f4acda48439d9067f7f60e4b95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: World.Aryzon.environmentsSDK.Tools::OpenUp.Editor.EnvironmentsSdk.ThumbnailGenerator
-  resolution: 512
---- !u!20 &1748524452
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748524450}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_Iso: 200
-  m_ShutterSpeed: 0.005
-  m_Aperture: 16
-  m_FocusDistance: 10
-  m_FocalLength: 50
-  m_BladeCount: 5
-  m_Curvature: {x: 2, y: 11}
-  m_BarrelClipping: 0.25
-  m_Anamorphism: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!4 &1748524453
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748524450}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.054246202, y: 0.8974875, z: -0.11530515, w: 0.42222998}
-  m_LocalPosition: {x: -1.375, y: 1.732, z: -0.667}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 14.642, y: 129.61, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -435,4 +372,3 @@ SceneRoots:
   - {fileID: 750603114}
   - {fileID: 639758359}
   - {fileID: 714390138}
-  - {fileID: 1748524453}

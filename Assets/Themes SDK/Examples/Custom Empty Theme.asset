@@ -31,7 +31,20 @@ MonoBehaviour:
     DisplayName: Honey Bee
     RelativePath: Assets/Themes SDK/Examples/Empty Space/Bee/HoneyBee.prefab
     Thumbnail: {fileID: 2800000, guid: 138d38083b3e44a9289dd8b284c2fe02, type: 3}
+    sourcePackageId: 
+    sourcePackageVersion: 
+    sourcePackageDisplayName: 
   - GameObject: {fileID: 490759503333339462, guid: 57f60dbab50f7c14caa95e6d63fc7815, type: 3}
     DisplayName: Shiny Cube
     RelativePath: Assets/Themes SDK/Examples/Empty Space/Cube.prefab
     Thumbnail: {fileID: 2800000, guid: 48a7145839480884e8151eb6c078f3b5, type: 3}
+    sourcePackageId: 
+    sourcePackageVersion: 
+    sourcePackageDisplayName: 
+  - GameObject: {fileID: 4851099405541182349, guid: 10e58715b503bc34c93e3328defb9382, type: 3}
+    DisplayName: Mascot
+    RelativePath: Assets/Themes SDK/Examples/Mascot/Mascot.prefab
+    Thumbnail: {fileID: 2800000, guid: 445d3cadb742d2849adbdc88a4ec4a70, type: 3}
+    sourcePackageId: 
+    sourcePackageVersion: 
+    sourcePackageDisplayName: 
