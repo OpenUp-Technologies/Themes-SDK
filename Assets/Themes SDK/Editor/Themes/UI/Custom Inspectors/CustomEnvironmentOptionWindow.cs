@@ -21,6 +21,7 @@ namespace OpenUp.Editor.EnvironmentsSdk
         private SerializedProperty sceneProp;
         private SerializedProperty modeProp;
         private PerformanceAnalysis analysis;
+        private SceneValidation validation;
         private UnityWebRequest thumbReq;
 
         private new EnvironmentOption target => base.target as EnvironmentOption;
@@ -35,10 +36,14 @@ namespace OpenUp.Editor.EnvironmentsSdk
 
         public override void OnInspectorGUI()
         {
-            if (GUILayout.Button("Export"))
+            if (validation.HasErrors)
             {
-                CreateExport();
+                GUI.enabled = false;
+                GUILayout.Button("Export");
+                GUI.enabled = true;
             }
+            else if (GUILayout.Button("Export"))
+                CreateExport();
 
             serializedObject.Update ();
             
@@ -53,6 +58,7 @@ namespace OpenUp.Editor.EnvironmentsSdk
             // Export system decouples the environment option from the meta details and only has the scene and data.
             // RenderDetails();
             
+            RenderValidation();
             RenderStats();
             
             EditorGUILayout.Space();
@@ -82,6 +88,7 @@ namespace OpenUp.Editor.EnvironmentsSdk
         private void OnEnable()
         {
             DoAnalysis();
+            DoValidation();
         }
 
         private void RenderObjectList()
@@ -107,6 +114,30 @@ namespace OpenUp.Editor.EnvironmentsSdk
                 
                 i++;
             }
+        }
+        
+        private void RenderValidation()
+        {
+            foreach (ISceneRule rule in validation.BrokenRules)
+            {
+                EditorGUILayout.HelpBox(rule.Message, rule.IsWarning ? MessageType.Warning : MessageType.Error);
+            }
+        }
+        
+        private void DoValidation()
+        {
+            EnvironmentOption.Mode mode = ((EnvironmentOption)serializedObject.targetObject).mode;
+            validation = new SceneValidation();
+
+            if (mode is EnvironmentOption.Mode.RootObject && target.rootObject.isSet)
+                validation.Run(target.rootObject.asset);
+            else if (mode is EnvironmentOption.Mode.Scene && target.scene)
+            {
+                Scene scene = SceneManager.GetSceneByPath(AssetDatabase.GetAssetPath(target.scene));
+                
+                if (scene.isLoaded)
+                    validation.Run(target.scene);
+            }            
         }
 
         private void RenderStats()

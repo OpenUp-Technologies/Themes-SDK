@@ -4,6 +4,7 @@ using UnityEngine.Serialization;
 
 namespace OpenUp.Environment.Pathing
 {
+    [RequireComponent(typeof(Collider))]
     public class Floor : MonoBehaviour, ITempLayer
     {
         private int floorLayer;
